@@ -2,7 +2,8 @@
 Pure Python. Trained on a small built-in seed corpus by default; retrain with your own data."""
 import json
 import math
-from typing import Optional
+import os
+from typing import Dict, Iterable, List, Optional, Set, Tuple, Union
 from collections import Counter, defaultdict
 
 from .normalize import normalize
@@ -24,20 +25,20 @@ def _features(text, n_range=(2, 4)):
 
 
 class DialectClassifier:
-    def __init__(self, alpha: float = 0.3):
+    def __init__(self, alpha: float = 0.3) -> None:
         self.alpha = alpha
-        self.labels = []
-        self.counts = {}
-        self.totals = {}
-        self.priors = {}
-        self.vocab = set()
+        self.labels: List[str] = []
+        self.counts: Dict[str, Dict[str, int]] = {}
+        self.totals: Dict[str, int] = {}
+        self.priors: Dict[str, float] = {}
+        self.vocab: Set[str] = set()
 
-    def fit(self, data):
+    def fit(self, data: Union[Dict[str, List[str]], Iterable[Tuple[str, str]]]) -> "DialectClassifier":
         """data: dict label -> list of sentences, or iterable of (text, label)."""
         if isinstance(data, dict):
             data = [(t, l) for l, ts in data.items() for t in ts]
-        counts = defaultdict(Counter)
-        docs = Counter()
+        counts: Dict[str, Counter] = defaultdict(Counter)
+        docs: Counter = Counter()
         for text, label in data:
             docs[label] += 1
             counts[label].update(_features(text))
@@ -49,7 +50,7 @@ class DialectClassifier:
         self.vocab = {f for l in self.labels for f in counts[l]}
         return self
 
-    def scores(self, text):
+    def scores(self, text: str) -> Dict[str, float]:
         """Return log-scores per label. Raises ``ValueError`` if the classifier is not fitted."""
         if not self.labels:
             raise ValueError("classifier is not fitted: call fit() first")
@@ -65,30 +66,30 @@ class DialectClassifier:
             out[l] = s
         return out
 
-    def predict_proba(self, text):
+    def predict_proba(self, text: str) -> Dict[str, float]:
         sc = self.scores(text)
         m = max(sc.values())
         exps = {l: math.exp(s - m) for l, s in sc.items()}
         z = sum(exps.values())
         return {l: e / z for l, e in exps.items()}
 
-    def predict(self, text):
+    def predict(self, text: str) -> str:
         sc = self.scores(text)
-        return max(sc, key=sc.get)
+        return max(sc, key=sc.__getitem__)
 
-    def accuracy(self, data):
+    def accuracy(self, data: Union[Dict[str, List[str]], Iterable[Tuple[str, str]]]) -> float:
         """Return the fraction of correct predictions, or ``0.0`` for no pairs."""
         pairs = [(t, l) for l, ts in data.items() for t in ts] if isinstance(data, dict) else list(data)
         if not pairs:
             return 0.0
         return sum(self.predict(t) == l for t, l in pairs) / len(pairs)
 
-    def save(self, path):
+    def save(self, path: Union[str, "os.PathLike[str]"]) -> None:
         with open(path, "w", encoding="utf-8") as f:
             json.dump({"alpha": self.alpha, "counts": self.counts, "priors": self.priors}, f, ensure_ascii=False)
 
     @classmethod
-    def load(cls, path):
+    def load(cls, path: Union[str, "os.PathLike[str]"]) -> "DialectClassifier":
         try:
             with open(path, encoding="utf-8") as f:
                 d = json.load(f)
