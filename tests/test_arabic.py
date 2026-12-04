@@ -397,3 +397,15 @@ def test_lexicon_source_has_no_duplicate_keys():
     keys = [k.value for k in dicts[0].keys if isinstance(k, ast.Constant)]
     dupes = sorted(k for k, c in collections.Counter(keys).items() if c > 1)
     assert not dupes, "duplicate LEXICON keys: %s" % dupes
+
+
+def test_every_public_callable_has_a_docstring():
+    import shamy_arabic
+
+    missing = [
+        name for name in shamy_arabic.__all__
+        if name != "DIALECTS"
+        and callable(getattr(shamy_arabic, name))
+        and not (getattr(shamy_arabic, name).__doc__ or "").strip()
+    ]
+    assert missing == []

@@ -24,6 +24,11 @@ def _features(text, n_range=(2, 4)):
 
 
 class DialectClassifier:
+    """Multinomial Naive Bayes dialect classifier over word and character n-grams.
+
+    alpha is the smoothing value (default 0.3). Call fit() with your own data,
+    or use default_classifier() for the built-in toy baseline."""
+
     def __init__(self, alpha: float = 0.3):
         self.alpha = alpha
         self.labels = []
@@ -112,6 +117,9 @@ _default = None
 
 
 def default_classifier() -> DialectClassifier:
+    """Return the shared DialectClassifier trained on the built-in seed corpus.
+
+    Takes no arguments. The model is fitted on first call and reused afterwards."""
     global _default
     if _default is None:
         _default = DialectClassifier().fit(TRAIN)
