@@ -397,3 +397,38 @@ def test_lexicon_source_has_no_duplicate_keys():
     keys = [k.value for k in dicts[0].keys if isinstance(k, ast.Constant)]
     dupes = sorted(k for k, c in collections.Counter(keys).items() if c > 1)
     assert not dupes, "duplicate LEXICON keys: %s" % dupes
+
+
+@pytest.mark.parametrize("src,expected", [
+    ("", ""),
+    ("hello world 123", "hello world 123"),
+    ("Hello مُحَمَّد world", "Hello محمد world"),
+    ("كـــتـــاب", "كتاب"),
+    ("ـــ", ""),
+    ("a ـ b", "a  b"),
+    ("مَرْحَباً", "مرحبا"),
+])
+def test_strip_diacritics_edge_cases(src, expected):
+    assert strip_diacritics(src) == expected
+
+
+@pytest.mark.parametrize("src,keep,expected", [
+    ("", 1, ""),
+    ("", 3, ""),
+    ("hello world", 2, "hello world"),
+    ("aaabbbb", 1, "ab"),
+    ("aaabbbb", 3, "aaabbb"),
+    ("aaaa", 3, "aaa"),
+    ("aaa", 3, "aaa"),
+    ("aa", 1, "aa"),
+    ("جداااااا", 1, "جدا"),
+    ("جداااااا", 3, "جدااا"),
+    ("كـــتاب", 1, "كـتاب"),
+    ("كـــتاب", 2, "كــتاب"),
+    ("ــــــ", 1, "ـ"),
+    ("aaaمممbbb ok", 1, "aمb ok"),
+    ("aaaمممbbb ok", 3, "aaaمممbbb ok"),
+    ("مصررررر!!!!", 2, "مصرر!!"),
+])
+def test_squeeze_repeats_edge_cases(src, keep, expected):
+    assert squeeze_repeats(src, keep) == expected
