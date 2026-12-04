@@ -63,6 +63,9 @@ LEXICON = {
     # Lexicon batch 27
     "mo7tram": "محترم", "kebdet": "كبدة", "el7amdolellah": "الحمدلله", "3a4an": "عشان",
     "2a7mar": "أحمر", "fo2": "فوق",
+    # Lexicon batch 17
+     "mish": "مش", "izzay": "ازاي", "eih": "ايه", "ro7t": "رحت", "shoft": "شفت",
+     "batates": "بطاطس",
 }
 
 # Words ending in -a that keep a plain alef (adverbs and particles, not nouns).
