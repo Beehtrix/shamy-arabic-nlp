@@ -72,6 +72,12 @@ def test_normalize_disabled_steps(options, src, expected):
     ("teta", "تيتة"),
     ("ostaz", "أستاذ"),
     ("mo3alem", "معلم"),
+    ("shari3", "شارع"),
+    ("midan", "ميدان"),
+    ("meshwar", "مشوار"),
+    ("matar", "مطار"),
+    ("ghorfa", "غرفة"),
+    ("barra", "برة"),
 ])
 def test_arabizi_cases(src, exp):
     assert arabizi_to_arabic(src) == exp

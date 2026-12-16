@@ -66,6 +66,9 @@ LEXICON = {
     # Lexicon batch 13
      "mama": "ماما", "baba": "بابا", "3ammo": "عمو", "teta": "تيتة", "ostaz": "أستاذ",
      "mo3alem": "معلم",
+    # Lexicon batch 14
+     "shari3": "شارع", "midan": "ميدان", "meshwar": "مشوار", "matar": "مطار", "ghorfa": "غرفة",
+     "barra": "برة",
 }
 
 # Words ending in -a that keep a plain alef (adverbs and particles, not nouns).
