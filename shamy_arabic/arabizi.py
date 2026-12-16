@@ -69,6 +69,9 @@ LEXICON = {
     # Lexicon batch 14
      "shari3": "شارع", "midan": "ميدان", "meshwar": "مشوار", "matar": "مطار", "ghorfa": "غرفة",
      "barra": "برة",
+    # Lexicon batch 15
+     "cinema": "سينما", "sha3'al": "شغال", "a2al": "أقل", "2adim": "قديم", "nadeef": "نظيف",
+     "so3'ayar": "صغير",
 }
 
 # Words ending in -a that keep a plain alef (adverbs and particles, not nouns).

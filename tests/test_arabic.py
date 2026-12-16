@@ -78,6 +78,12 @@ def test_normalize_disabled_steps(options, src, expected):
     ("matar", "مطار"),
     ("ghorfa", "غرفة"),
     ("barra", "برة"),
+    ("cinema", "سينما"),
+    ("sha3'al", "شغال"),
+    ("a2al", "أقل"),
+    ("2adim", "قديم"),
+    ("nadeef", "نظيف"),
+    ("so3'ayar", "صغير"),
 ])
 def test_arabizi_cases(src, exp):
     assert arabizi_to_arabic(src) == exp
