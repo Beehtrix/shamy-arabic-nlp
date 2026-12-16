@@ -75,6 +75,9 @@ LEXICON = {
     # Lexicon batch 16
      "tawil": "طويل", "rakhees": "رخيص", "ghali": "غالي", "bared": "بارد", "henak": "هناك",
      "ta2reeban": "تقريبا",
+    # Lexicon batch 17
+     "mish": "مش", "izzay": "ازاي", "eih": "ايه", "ro7t": "رحت", "shoft": "شفت",
+     "batates": "بطاطس",
 }
 
 # Words ending in -a that keep a plain alef (adverbs and particles, not nouns).

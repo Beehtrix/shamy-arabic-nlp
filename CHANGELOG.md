@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `arabizi_to_arabic()` converts `shari3` (شارع), `midan` (ميدان), `meshwar` (مشوار), `matar` (مطار), `ghorfa` (غرفة), `barra` (برة) via the lexicon (Lexicon batch 14).
 - `arabizi_to_arabic()` converts `cinema` (سينما), `sha3'al` (شغال), `a2al` (أقل), `2adim` (قديم), `nadeef` (نظيف), `so3'ayar` (صغير) via the lexicon (Lexicon batch 15).
 - `arabizi_to_arabic()` converts `tawil` (طويل), `rakhees` (رخيص), `ghali` (غالي), `bared` (بارد), `henak` (هناك), `ta2reeban` (تقريبا) via the lexicon (Lexicon batch 16).
+- `arabizi_to_arabic()` converts `mish` (مش), `izzay` (ازاي), `eih` (ايه), `ro7t` (رحت), `shoft` (شفت), `batates` (بطاطس) via the lexicon (Lexicon batch 17).
 - `arabizi_to_arabic()` maps `nour` to نور instead of النور, so `ya nour` gives `يا نور`; `elnour` still gives النور.
 - Removed duplicate `aywa`, `keda` and `kda` keys from `LEXICON`; the values were identical, so conversions are unchanged. A regression test now rejects duplicate keys in the `LEXICON` source.
 - `arabizi_to_arabic()` reads the digit `4` as ش instead of dropping it: `m4` gives مش, `4ams` شمس, `4okran` شكراً, `4ab` شاب, `4waya` شوية. Existing `3a4an`/`3ala4an` entries are unchanged.
